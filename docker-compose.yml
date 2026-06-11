@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  blog:
+    build: .
+    container_name: cloudy-blog
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - AUTH_SECRET=${AUTH_SECRET:-change-me-in-production}
+      - APP_SECRET=${APP_SECRET:-change-me-too}
+    volumes:
+      - ./data:/app/data

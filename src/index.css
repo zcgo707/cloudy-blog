@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-white/5; }
+  body {
+    @apply bg-[#050505] text-[#E0E0E0] antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+@layer utilities {
+  .action-btn {
+    @apply flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00F0FF]/10 text-[#00F0FF] hover:bg-[#00F0FF]/20 transition-colors text-sm;
+  }
+  .danger-btn {
+    @apply flex items-center gap-1.5 px-4 py-2 rounded-xl glass text-[#9E9E9E] hover:text-red-400 hover:bg-red-500/10 transition-colors text-sm;
+  }
+  .icon-btn {
+    @apply p-2 rounded-lg glass text-[#9E9E9E] hover:text-[#00F0FF] hover:bg-[#00F0FF]/10 transition-colors;
+  }
+  .badge-yellow {
+    @apply text-xs px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400;
+  }
+  .badge-green {
+    @apply text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-[#E0E0E0] placeholder-[#9E9E9E]/50 outline-none focus:border-[#00F0FF]/30 transition-colors;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+  .neon-glow {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), 0 0 30px rgba(0, 240, 255, 0.05);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Markdown content styling */
+.markdown-body h1 { @apply text-2xl font-bold mt-8 mb-4 text-[#E0E0E0]; }
+.markdown-body h2 { @apply text-xl font-semibold mt-6 mb-3 text-[#E0E0E0]; }
+.markdown-body h3 { @apply text-lg font-semibold mt-5 mb-2 text-[#E0E0E0]; }
+.markdown-body p { @apply mb-4 leading-relaxed; }
+.markdown-body ul, .markdown-body ol { @apply mb-4 pl-6; }
+.markdown-body li { @apply mb-1; }
+.markdown-body code { @apply px-1.5 py-0.5 rounded bg-white/10 text-[#00F0FF] text-sm font-mono; }
+.markdown-body pre { @apply mb-4 p-4 rounded-xl bg-white/5 overflow-x-auto; }
+.markdown-body pre code { @apply bg-transparent p-0; }
+.markdown-body blockquote { @apply border-l-2 border-[#00F0FF]/30 pl-4 italic text-[#9E9E9E] mb-4; }
+.markdown-body a { @apply text-[#00F0FF] hover:underline; }
+.markdown-body img { @apply rounded-xl max-w-full my-4; }
